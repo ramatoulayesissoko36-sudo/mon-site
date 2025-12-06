@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sen Marché</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+    <script src="data.js"></script>
+</head>
+
+<body>
+
+    
+    <header>
+        <nav>
+            <div class="logo">🛍 Sen Marché</div>
+            <ul class="nav-links">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#products">Produits</a></li>
+                <li><a href="#about">À propos</a></li>
+            </ul>
+
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    
+    <section class="hero" id="home">
+        <h1>Bienvenue chez Sen Marché</h1>
+        <p>Découvrez nos produits exclusifs avec les meilleures offres</p>
+        <a href="#products" class="btn">Voir les produits</a>
+    </section>
+
+    
+    <div class="filters" id="products">
+        <button class="filter-btn active" onclick="filterProducts('tous')">Tous</button>
+        <button class="filter-btn" onclick="filterProducts('électronique')">Électronique</button>
+        <button class="filter-btn" onclick="filterProducts('mode')">Mode</button>
+        <button class="filter-btn" onclick="filterProducts('maison')">Maison</button>
+
+        <input type="text" class="search-bar" placeholder="Rechercher un produit..." onkeyup="searchProducts(this.value)">
+    </div>
+
+    
+    <div class="products" id="productsContainer"></div>
+
+    
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Votre Panier</h2>
+                <span class="close-btn" onclick="toggleCart()">&times;</span>
+            </div>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-total">
+                <p>Total: <span class="total-price" id="totalPrice">0.00€</span></p>
+                <button class="checkout-btn" onclick="checkout()">Commander</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer id="about">
+        <p>&copy; 2024 Sen Marché. Tous droits réservés.</p>
+        <p>Votre marché moderne à portée de main.</p>
+        <p class="slogan">Seen Marché - Li nga bëgg, fii la am.</p>
+    </footer>
+
+    
+</body>
+</html>
